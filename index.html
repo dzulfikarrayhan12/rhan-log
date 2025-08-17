@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login & Register</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Remix Icon -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-500 to-purple-600 p-4">
+
+  <div class="w-full max-w-sm bg-white rounded-2xl shadow-xl p-6">
+    <!-- Header -->
+    <h1 class="text-2xl font-bold text-center text-indigo-600 mb-6">Selamat Datang</h1>
+
+    <!-- Tabs -->
+    <div class="flex gap-2 mb-6">
+      <button id="tab-login" 
+        class="w-1/2 flex items-center justify-center gap-1 rounded-lg bg-indigo-600 px-4 py-2 text-white font-semibold shadow-md">
+        <i class="ri-login-circle-line"></i> Masuk
+      </button>
+      <button id="tab-register" 
+        class="w-1/2 flex items-center justify-center gap-1 rounded-lg bg-gray-200 px-4 py-2 text-gray-700 font-semibold shadow-md">
+        <i class="ri-user-add-line"></i> Daftar
+      </button>
+    </div>
+
+    <!-- Form Login -->
+    <form id="form-login" class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-600">Email</label>
+        <div class="flex items-center border rounded-lg px-3 py-2">
+          <i class="ri-mail-line text-gray-400 mr-2"></i>
+          <input type="email" placeholder="Email" class="w-full outline-none"/>
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-600">Kata Sandi</label>
+        <div class="flex items-center border rounded-lg px-3 py-2">
+          <i class="ri-lock-line text-gray-400 mr-2"></i>
+          <input type="password" placeholder="••••••••" class="w-full outline-none"/>
+        </div>
+      </div>
+      <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-lg font-semibold shadow-md hover:bg-indigo-700">
+        Masuk
+      </button>
+    </form>
+
+    <!-- Form Register -->
+    <form id="form-register" class="space-y-4 hidden">
+      <div>
+        <label class="block text-sm font-medium text-gray-600">Username</label>
+        <div class="flex items-center border rounded-lg px-3 py-2">
+          <i class="ri-user-line text-gray-400 mr-2"></i>
+          <input type="text" placeholder="Username" class="w-full outline-none"/>
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-600">Email</label>
+        <div class="flex items-center border rounded-lg px-3 py-2">
+          <i class="ri-mail-line text-gray-400 mr-2"></i>
+          <input type="email" placeholder="Email" class="w-full outline-none"/>
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-600">Kata Sandi</label>
+        <div class="flex items-center border rounded-lg px-3 py-2">
+          <i class="ri-lock-line text-gray-400 mr-2"></i>
+          <input type="password" placeholder="••••••••" class="w-full outline-none"/>
+        </div>
+      </div>
+      <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-lg font-semibold shadow-md hover:bg-indigo-700">
+        Daftar
+      </button>
+    </form>
+  </div>
+
+  <!-- Script Toggle -->
+  <script>
+    const tabLogin = document.getElementById("tab-login");
+    const tabRegister = document.getElementById("tab-register");
+    const formLogin = document.getElementById("form-login");
+    const formRegister = document.getElementById("form-register");
+
+    tabLogin.addEventListener("click", () => {
+      tabLogin.classList.add("bg-indigo-600", "text-white");
+      tabLogin.classList.remove("bg-gray-200", "text-gray-700");
+      tabRegister.classList.remove("bg-indigo-600", "text-white");
+      tabRegister.classList.add("bg-gray-200", "text-gray-700");
+
+      formLogin.classList.remove("hidden");
+      formRegister.classList.add("hidden");
+    });
+
+    tabRegister.addEventListener("click", () => {
+      tabRegister.classList.add("bg-indigo-600", "text-white");
+      tabRegister.classList.remove("bg-gray-200", "text-gray-700");
+      tabLogin.classList.remove("bg-indigo-600", "text-white");
+      tabLogin.classList.add("bg-gray-200", "text-gray-700");
+
+      formRegister.classList.remove("hidden");
+      formLogin.classList.add("hidden");
+    });
+  </script>
+</body>
+</html>
